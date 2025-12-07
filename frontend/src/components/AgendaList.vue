@@ -132,8 +132,8 @@ const getAgendaTypeColor = (type: string) => {
 
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
 .agenda-card {

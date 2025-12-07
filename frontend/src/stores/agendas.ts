@@ -15,7 +15,13 @@ export const useAgendasStore = defineStore('agendas', () => {
         try {
             const response = await api.get('/agendas')
             // Filter to only show active agendas (backend should already filter, but double-check)
-            agendas.value = response.data.filter((a: Agenda) => a.is_active !== false)
+            // Modified: 2025-12-07 - Added sorting by agenda_number ascending
+            const filteredAgendas = response.data.filter((a: Agenda) => a.is_active !== false)
+            agendas.value = filteredAgendas.sort((a: Agenda, b: Agenda) => {
+                const numA = parseFloat(a.agenda_number) || 0
+                const numB = parseFloat(b.agenda_number) || 0
+                return numA - numB
+            })
         } catch (err: any) {
             error.value = err.response?.data?.error || 'Failed to fetch agendas'
         } finally {

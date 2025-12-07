@@ -171,7 +171,8 @@ const handleDownload = async (meeting: Meeting) => {
 
 <style scoped>
 .reports-view {
-  padding: 1rem;
+  /* Modified: 2025-12-07 - Removed padding to match header line width */
+  padding: 0;
 }
 
 .header {

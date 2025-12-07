@@ -13,7 +13,7 @@ const error = ref('')
 const loading = ref(false)
 
 // Version info
-const version = 'v1.1.4 RC1'
+const version = 'v1.1.4 RC2.1'
 const buildDate = '2025-12-07'
 
 const handleLogin = async () => {

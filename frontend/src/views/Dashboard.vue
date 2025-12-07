@@ -76,12 +76,28 @@ const handleLogout = () => {
 }
 
 .sidebar {
+  /* Modified: 2025-12-07 - Fixed sidebar position */
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
   width: 260px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-right: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+  z-index: 10;
+}
+
+.content {
+  /* Modified: 2025-12-07 - Adjusted margin for fixed sidebar */
+  margin-left: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f1f5f9;
+  min-height: 100vh;
 }
 
 .logo {
